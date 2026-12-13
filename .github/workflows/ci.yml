@@ -75,3 +75,17 @@ jobs:
 
       - name: Verify Docker flow
         run: npm run test:docker
+
+  ci-gate:
+    if: always()
+    needs: [verify, docker]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for result in $RESULTS; do
+            test "$result" = "success"
+          done
