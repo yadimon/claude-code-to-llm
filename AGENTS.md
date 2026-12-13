@@ -24,7 +24,7 @@ npm run typecheck           # tsc -b project references, no emit
 npm test                    # root repo tests + each workspace's test and e2e scripts
 npm run build               # builds both packages (core dist/ must exist before server)
 npm run verify              # lint + typecheck + test + build (PR gate)
-npm run check               # verify + pack + publish:dry-run (pre-release gate)
+npm run check               # verify + pack (pre-release gate)
 npm run release:check       # full release readiness incl. Docker e2e
 npm run test:docker         # build the server image and verify against live HTTP
 

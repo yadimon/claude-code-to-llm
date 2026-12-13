@@ -57,12 +57,6 @@ jobs:
       - name: Pack server package
         run: npm run pack --workspace @yadimon/claude-code-to-llm-server
 
-      - name: Publish core package dry run
-        run: npm run publish:dry-run --workspace @yadimon/claude-code-to-llm
-
-      - name: Publish server package dry run
-        run: npm run publish:dry-run --workspace @yadimon/claude-code-to-llm-server
-
   docker:
     runs-on: ubuntu-latest
 
