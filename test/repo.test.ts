@@ -55,7 +55,7 @@ test("root package.json keeps workspace verification wired through npm test", ()
     "tsx ./scripts/run-root-node-tests.ts && tsx ./scripts/run-workspace-tests.ts"
   );
   assert.equal(rootPackageJson.scripts.verify, "npm run lint && npm run typecheck && npm test && npm run build");
-  assert.equal(rootPackageJson.scripts.check, "npm run verify && npm run pack && npm run publish:dry-run");
+  assert.equal(rootPackageJson.scripts.check, "npm run verify && npm run pack");
 });
 
 test("workspace test runner covers both published workspaces and both e2e paths", () => {
@@ -84,10 +84,6 @@ test("CI workflow verifies supported node versions and Docker flow", () => {
   assert.match(ciWorkflow, /name: Server e2e/);
   assert.match(ciWorkflow, /name: Pack core package/);
   assert.match(ciWorkflow, /name: Pack server package/);
-  assert.match(ciWorkflow, /name: Publish core package dry run/);
-  assert.match(ciWorkflow, /name: Publish server package dry run/);
-  assert.match(ciWorkflow, /npm run publish:dry-run --workspace @yadimon\/claude-code-to-llm/);
-  assert.match(ciWorkflow, /npm run publish:dry-run --workspace @yadimon\/claude-code-to-llm-server/);
   assert.match(ciWorkflow, /docker:/);
   assert.match(ciWorkflow, /npm run test:docker/);
 });

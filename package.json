@@ -16,7 +16,7 @@
     "verify": "npm run lint && npm run typecheck && npm test && npm run build",
     "pack": "tsx ./scripts/run-npm-workspace.ts @yadimon/claude-code-to-llm pack && tsx ./scripts/run-npm-workspace.ts @yadimon/claude-code-to-llm-server pack",
     "publish:dry-run": "tsx ./scripts/run-npm-workspace.ts @yadimon/claude-code-to-llm publish:dry-run && tsx ./scripts/run-npm-workspace.ts @yadimon/claude-code-to-llm-server publish:dry-run",
-    "check": "npm run verify && npm run pack && npm run publish:dry-run",
+    "check": "npm run verify && npm run pack",
     "release:check": "tsx ./scripts/workspace-release-check.ts",
     "release:core:patch": "tsx ./scripts/release-workspace.ts @yadimon/claude-code-to-llm patch claude-code-to-llm",
     "release:core:minor": "tsx ./scripts/release-workspace.ts @yadimon/claude-code-to-llm minor claude-code-to-llm",

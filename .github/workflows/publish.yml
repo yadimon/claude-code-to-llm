@@ -25,7 +25,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
-
+    outputs:
+      version: ${{ steps.version.outputs.value }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -77,8 +78,20 @@ jobs:
       - name: Publish core package dry run
         run: npm run publish:dry-run --workspace @yadimon/claude-code-to-llm
 
+      - name: Read package version
+        id: version
+        run: echo "value=$(node -p "require('./packages/claude-code-to-llm/package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Publish core package to npm with Trusted Publishing
         run: npm publish --workspace @yadimon/claude-code-to-llm
+
+  smoke-core:
+    needs: publish-core
+    uses: ./.github/workflows/smoke-published.yml
+    with:
+      package: "@yadimon/claude-code-to-llm"
+      script: "smoke:published-core"
+      version: ${{ needs.publish-core.outputs.version }}
 
   publish-server:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.package == 'claude-code-to-llm-server' || startsWith(github.ref_name, 'claude-code-to-llm-server-v')
@@ -86,7 +99,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
-
+    outputs:
+      version: ${{ steps.version.outputs.value }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -138,5 +152,17 @@ jobs:
       - name: Publish server package dry run
         run: npm run publish:dry-run --workspace @yadimon/claude-code-to-llm-server
 
+      - name: Read package version
+        id: version
+        run: echo "value=$(node -p "require('./packages/claude-code-to-llm-server/package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Publish server package to npm with Trusted Publishing
         run: npm publish --workspace @yadimon/claude-code-to-llm-server
+
+  smoke-server:
+    needs: publish-server
+    uses: ./.github/workflows/smoke-published.yml
+    with:
+      package: "@yadimon/claude-code-to-llm-server"
+      script: "smoke:published-server"
+      version: ${{ needs.publish-server.outputs.version }}
